@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keep Her Hooked From First Text to First Date</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(42px, 9vw, 95px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 620px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Phase Sections */
+        .phase {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .phase-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .phase-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .phase-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .phase-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .phase-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .phase h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .phase p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .phase strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .phase em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Strategy Box */
+        .strategy-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .strategy-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .strategy-content {
+            padding: 20px 26px 26px;
+        }
+
+        .strategy-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .strategy-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .strategy-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .strategy-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Result Box */
+        .result-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .result-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .result-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .phase-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>TEXT TO DATE MASTERY</span>
+        </div>
+        <h1><span class="accent">KEEP HER HOOKED<br>FROM FIRST TEXT<br>TO FIRST DATE</span></h1>
+        <p class="hero-sub">Most men lose her interest before they ever meet. Three phases that maintain momentum, build anticipation, and ensure she shows up excited instead of flaking.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You get her number. You're excited. Then you text too much, share everything about yourself, ask endless questions, and kill all mystery. By the time the date approaches, she's bored, uninterested, and looking for excuses to cancel. Or worse—she ghosts completely before you ever meet. This happens because you don't understand the phases. Each stage from first text to first date requires specific strategies that build momentum instead of killing it.</p>
+            <p>These three phases ensure she stays hooked and shows up excited. Not through manipulation—through understanding what creates anticipation versus what destroys it. When you master timing, mystery, and escalation between getting her number and meeting in person, flaking disappears. She becomes more interested as time passes instead of less. This is how you ensure dates happen instead of hoping they do.</p>
+        </section>
+
+        <section class="phase">
+            <div class="phase-bg">01</div>
+            <div class="phase-content">
+                <div class="phase-header">
+                    <div class="phase-num"><span>01</span></div>
+                    <span class="phase-tag">PHASE ONE</span>
+                </div>
+                <h2>FIRST 24 HOURS—CREATE INTRIGUE WITHOUT OVER-INVESTING</h2>
+                <p>Most men text immediately and constantly. They share everything, ask endless questions, and destroy all mystery within hours. <strong>The first 24 hours are about creating intrigue—proving you're interesting without revealing everything, building curiosity without desperation.</strong></p>
+                <p>This phase sets the tone for everything. Text too much and you seem desperate with nothing going on. Text too little and you lose momentum completely. <em>The balance is strategic engagement that makes her want more without giving her everything.</em></p>
+                <p>Your goal isn't to become pen pals. It's to establish playful connection, tease future interaction, and maintain mystery that makes her curious about who you actually are. Save depth for in person—text is for building anticipation, not conducting interviews.</p>
+                <div class="strategy-box">
+                    <h3>HOW TO EXECUTE PHASE ONE</h3>
+                    <div class="strategy-content">
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Wait 2-4 hours after getting her number to text first. Never text immediately—you have things going on.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Open with callback to when you met: "You still wearing that 'I hate small talk' energy everywhere you go?"</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Keep exchanges short: 5-8 messages maximum. End conversation while energy is high, not after it dies.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Tease without explaining fully: "Had the weirdest thing happen today that proves your theory right." Leave gaps.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Match or slightly under-invest her text length and frequency. Never be more engaged than she is.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>End first conversation by implying future meet: "We'll continue this debate over drinks." Plant the seed early.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>She's intrigued but not overwhelmed. You've established playful connection without revealing everything. She's curious about you because you didn't dump your life story via text. The conversation ended on a high note—leaving her wanting more instead of relieved it's finally over. This intrigue carries into phase two.</p>
+                </div>
+            </div>
+        </phase>
+
+        <section class="phase">
+            <div class="phase-bg">02</div>
+            <div class="phase-content">
+                <div class="phase-header">
+                    <div class="phase-num"><span>02</span></div>
+                    <span class="phase-tag">PHASE TWO</span>
+                </div>
+                <h2>DAYS 2-4—SET THE DATE THEN GO MOSTLY SILENT</h2>
+                <p>Most men text constantly between getting the number and the date. They think constant contact builds connection. It doesn't—it kills mystery and makes you look desperate. <strong>Phase two is about setting concrete plans quickly then strategically pulling back to build anticipation through scarcity.</strong></p>
+                <p>The biggest mistake is endless texting that gives her your entire personality before you meet. <em>Save the good stuff for in person. Text should coordinate logistics and maintain light engagement—not replace actual dates.</em></p>
+                <p>When you set plans confidently then mostly disappear, she wonders what you're doing and becomes more interested. The anticipation builds naturally through your absence. She texts friends about you. She checks if you've texted. This investment makes her less likely to flake.</p>
+                <div class="strategy-box">
+                    <h3>HOW TO EXECUTE PHASE TWO</h3>
+                    <div class="strategy-content">
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Within first 2-3 days, set concrete date: "Drinks Thursday at 7. I know a spot." Decisive, not asking permission.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Once plans are set, drastically reduce texting. One brief exchange per day maximum—sometimes skip days entirely.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>When you do text, keep it playful and brief: "Survived Monday?" Don't launch into deep conversations via text.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Never explain where you've been or apologize for not texting. You're busy living—that's assumed and attractive.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>If she complains about lack of texting: "I save the good stuff for in person." Frame it as intentional, not neglect.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Resist urge to text when bored or lonely. Your scarcity between setting date and meeting is crucial for attraction.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>Mystery and anticipation build through your strategic absence. She becomes more interested because you're scarce and unpredictable. Plans are set—so there's certainty about meeting—but mystery about who you actually are. This combination of concrete logistics plus personal mystery maximizes her investment and minimizes flaking.</p>
+                </div>
+            </div>
+        </phase>
+
+        <section class="phase">
+            <div class="phase-bg">03</div>
+            <div class="phase-content">
+                <div class="phase-header">
+                    <div class="phase-num"><span>03</span></div>
+                    <span class="phase-tag">PHASE THREE</span>
+                </div>
+                <h2>24 HOURS BEFORE DATE—CONFIRM THEN DISAPPEAR COMPLETELY</h2>
+                <p>Most men either confirm obsessively or don't confirm at all and get flaked on. Both strategies fail. <strong>Phase three is about one confident confirmation that locks in plans—then complete radio silence that builds final anticipation before meeting.</strong></p>
+                <p>The day before the date is critical. Too much contact and she gets cold feet or loses mystery. No contact and logistics fall apart. <em>One brief, confident confirmation shows you expect her to show up—then your disappearance makes her eager to finally meet you.</em></p>
+                <p>This final silence is powerful. She's been thinking about you all week. Now, right before meeting, you go completely dark. This creates peak curiosity and excitement. By the time she arrives, she's invested and eager—not lukewarm and considering flaking.</p>
+                <div class="strategy-box">
+                    <h3>HOW TO EXECUTE PHASE THREE</h3>
+                    <div class="strategy-content">
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>24 hours before date, send one confirmation text: "Still good for 7 tomorrow?" Simple, direct, assumes yes.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>After she confirms, send logistics if needed: "Cool. Meet at [specific location]. See you then."</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Then go completely silent. No texting day-of until you're there. Let anticipation build through absence.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>If she texts day-of with questions, respond minimally and logistically only. Save conversation for in person.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>Arrive 5-10 minutes after agreed time. Never wait—you're busy until then. Slight tardiness shows you're valuable.</p>
+                        </div>
+                        <div class="strategy-item">
+                            <div class="bullet">✓</div>
+                            <p>If she flakes last minute, respond hours later with: "No worries." Never reschedule—make her chase if interested.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>She shows up excited and invested because anticipation built through your strategic absence. Mystery remains high—you haven't revealed everything via text. Your confidence in confirming then disappearing proves you're not desperate. She's curious, eager, and fully present when you finally meet. This maximizes your odds of great first date chemistry.</p>
+                </div>
+            </div>
+        </phase>
+
+        <div class="bottom-block">
+            <p>Three phases that keep her hooked from first text to first date. First 24 hours—create intrigue without over-investing, open with callback, keep exchanges short, tease without explaining, end on high notes. Days 2-4—set date then go mostly silent, establish concrete plans confidently, drastically reduce texting, build anticipation through strategic scarcity. 24 hours before—confirm then disappear completely, send one confident confirmation, go silent day-of, let final anticipation build. Stop over-texting. Start building mystery. She shows up excited.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Master Every Stage From Text to Bedroom?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that ensures women stay hooked and dates always happen.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
